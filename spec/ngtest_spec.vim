@@ -29,7 +29,7 @@ describe "Angular ng-test"
     view +11 e2e/src/app.e2e-spec.ts
     TestNearest
 
-    Expect g:test#last_command == "ng test --include='e2e/src/app.e2e-spec.ts' --filter='workspace-project App should display welcome message'"
+    Expect g:test#last_command == "ng test --include='e2e/src/app.e2e-spec.ts' --filter='workspace-project App.*should display welcome message'"
   end
 
   it "runs file tests"

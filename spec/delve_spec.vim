@@ -39,6 +39,32 @@ describe "Delve"
     Expect g:test#last_command == "dlv test ./. -- -ginkgo.focus='should paginate the result'"
   end
 
+  it "runs the nearest named testify subtest"
+    view +14 testify_subtests_test.go
+    TestNearest
+    Expect g:test#last_command == 'dlv test ./. -- -test.run ''TestCalculatorSubtestSuite$'' -testify.m ''TestSum'''
+
+    view +16 testify_subtests_test.go
+    TestNearest
+    Expect g:test#last_command == 'dlv test ./. -- -test.run ''^TestCalculatorSubtestSuite$/^TestSum$/^with_negative_numbers$'' -testify.m ''TestSum'''
+
+    view +18 testify_subtests_test.go
+    TestNearest
+    Expect g:test#last_command == 'dlv test ./. -- -test.run ''^TestCalculatorSubtestSuite$/^TestSum$/^with_negative_numbers$/^including_zero$'' -testify.m ''TestSum'''
+
+    view +23 testify_subtests_test.go
+    TestNearest
+    Expect g:test#last_command == 'dlv test ./. -- -test.run ''^TestCalculatorSubtestSuite$/^TestSum$/^with_positive_numbers$'' -testify.m ''TestSum'''
+
+    view +27 testify_subtests_test.go
+    TestNearest
+    Expect g:test#last_command == 'dlv test ./. -- -test.run ''TestCalculatorSubtestSuite$'' -testify.m ''TestSum'''
+
+    view +32 testify_subtests_test.go
+    TestNearest
+    Expect g:test#last_command == 'dlv test ./. -- -test.run ''TestCalculatorSubtestSuite$'' -testify.m ''TestSum'''
+  end
+
   it "runs nearest tests in subdirectory"
     view +5 mypackage/normal_test.go
     TestNearest

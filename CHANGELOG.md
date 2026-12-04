@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.9.0](https://github.com/vim-test/vim-test/compare/v3.8.0...v3.9.0) (2026-12-04)
+
+
+### Features
+
+* disable color for TAP runner when strategy can't display it ([#942](https://github.com/vim-test/vim-test/issues/942)) ([d33babd](https://github.com/vim-test/vim-test/commit/d33babd18faa8c6fd73a47ce4db328da18f8d178))
+
+
+### Bug Fixes
+
+* ngtest name pattern (vim-test[#951](https://github.com/vim-test/vim-test/issues/951)) ([#952](https://github.com/vim-test/vim-test/issues/952)) ([5310cda](https://github.com/vim-test/vim-test/commit/5310cdab265585de860c31832c5fac4548afe637))
+
 ## [3.8.0](https://github.com/vim-test/vim-test/compare/v3.7.0...v3.8.0) (2026-11-05)
 
 

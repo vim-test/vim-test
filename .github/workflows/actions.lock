@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'rhysd/action-setup-vim@v1.6.1'
-        - 'ruby/setup-ruby@v1.348.0'
+        - 'ruby/setup-ruby@v1.349.0'
         - 'webiny/action-conventional-commits@v1.4.2'
     '.github/workflows/release-please.yml':
         - 'googleapis/release-please-action@v5.0.0'
@@ -26,9 +26,9 @@ dependencies:
         commit: 'sha1-febef33995d6649302e9d88dda81e071b68f16a7'
         owner_id: 823277
         repo_id: 235934613
-    'ruby/setup-ruby@v1.348.0':
-        ref: 'v1.348.0'
-        commit: 'sha1-7eaac3fe3108dfb746bef3a3c1a21344d57923c7'
+    'ruby/setup-ruby@v1.349.0':
+        ref: 'v1.349.0'
+        commit: 'sha1-d04e0ade5751d863a3a446549819cebffb0a6973'
         owner_id: 210414
         repo_id: 231208785
     'webiny/action-conventional-commits@v1.4.2':

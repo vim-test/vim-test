@@ -216,6 +216,10 @@ for example:
                                                 *test-:Delve*
 :Delve [args]                Uses the `dlv` `test` command.
 
+                             |test-:TestNearest| can select Testify `suite.Run`
+                             subtests with a same-line double-quoted name
+                             without escapes.
+
                                                 *test-:CargoTest*
 :CargoTest [args]            Uses the `cargo` `test` command.
 

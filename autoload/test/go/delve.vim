@@ -32,7 +32,7 @@ function! test#go#delve#build_position(type, position) abort
           let names = s:nearest_testify(a:position)
           let test_filter = suite_testcase_name.'$'
           if len(names) > 1 && !empty(suite_testcase_name)
-            let segments = split(join([suite_testcase_name] + names, '/'), '/', 1)
+            let segments = [suite_testcase_name] + names
             let test_filter = join(map(segments, '"^".s:escape_test_name(v:val)."$"'), '/')
           endif
           let name = get(names, 0)

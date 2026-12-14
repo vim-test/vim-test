@@ -641,6 +641,10 @@ If `delve` is selected and [vim-delve](https://github.com/sebdah/vim-delve) is
 in use, breakpoints and tracepoints that have been marked with vim-delve will
 be included.
 
+With the `delve` runner, `:TestNearest` can select Testify `suite.Run` subtests,
+including nested subtests, when the name is a double-quoted literal on the same
+line as the call and has no escapes. Other names fall back to the test method.
+
 #### Ruby
 
 Unless binstubs are detected (e.g. `bin/rspec`), test commands will

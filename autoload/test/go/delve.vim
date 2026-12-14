@@ -35,7 +35,7 @@ function! test#go#delve#build_position(type, position) abort
             let segments = [suite_testcase_name] + names
             let test_filter = join(map(segments, '"^".s:escape_test_name(v:val)."$"'), '/')
           endif
-          let name = get(names, 0)
+          let name = empty(names) ? name : get(names, 0, '')
           return empty(name) ? [] : [path, '--', '-test.run '.shellescape(test_filter, 1) . ' -testify.m ' .shellescape(name, 1)]
         endif
       endif

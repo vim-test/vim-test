@@ -35,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Install Vim or Neovim
-        uses: rhysd/action-setup-vim@v1.6.1
+        uses: rhysd/action-setup-vim@v1.6.2
         id: vim
         with:
           neovim: ${{ matrix.neovim }}

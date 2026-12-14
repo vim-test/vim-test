@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
-        - 'rhysd/action-setup-vim@v1.6.1'
+        - 'rhysd/action-setup-vim@v1.6.2'
         - 'ruby/setup-ruby@v1.349.0'
         - 'webiny/action-conventional-commits@v1.4.2'
     '.github/workflows/release-please.yml':
@@ -21,9 +21,9 @@ dependencies:
         commit: 'sha1-668c1de704f17c706ec89857d41bc761a4835d9a'
         owner_id: 16785467
         repo_id: 262236530
-    'rhysd/action-setup-vim@v1.6.1':
-        ref: 'v1.6.1'
-        commit: 'sha1-febef33995d6649302e9d88dda81e071b68f16a7'
+    'rhysd/action-setup-vim@v1.6.2':
+        ref: 'v1.6.2'
+        commit: 'sha1-6bdd3f21930f4d3603cae241f2addd0df566dad8'
         owner_id: 823277
         repo_id: 235934613
     'ruby/setup-ruby@v1.349.0':

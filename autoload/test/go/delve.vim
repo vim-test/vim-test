@@ -30,12 +30,12 @@ function! test#go#delve#build_position(type, position) abort
         if !empty(suite_name)
           let suite_testcase_name = test#go#get_suite_testcase_name(suite_name)
           let names = s:nearest_testify(a:position)
-          let name = get(names, 0, name)
           let test_filter = suite_testcase_name.'$'
           if len(names) > 1 && !empty(suite_testcase_name)
             let segments = split(join([suite_testcase_name] + names, '/'), '/', 1)
             let test_filter = join(map(segments, '"^".s:escape_test_name(v:val)."$"'), '/')
           endif
+          let name = get(names, 0)
           return empty(name) ? [] : [path, '--', '-test.run '.shellescape(test_filter, 1) . ' -testify.m ' .shellescape(name, 1)]
         endif
       endif

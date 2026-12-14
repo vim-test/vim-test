@@ -31,6 +31,10 @@ func (calculator *CalculatorSubtestSuite) TestSum() {
 		"with split name",
 		func() { calculator.Equal(8, 4+4) },
 	)
+
+	calculator.Run("with/slash", func() {
+		calculator.Equal(9, 4+5)
+	})
 }
 
 func TestCalculatorSubtestSuite(t *testing.T) {

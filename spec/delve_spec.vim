@@ -65,6 +65,12 @@ describe "Delve"
     Expect g:test#last_command == 'dlv test ./. -- -test.run ''TestCalculatorSubtestSuite$'' -testify.m ''TestSum'''
   end
 
+  it "a name containing / is unselectable"
+    view +36 testify_subtests_test.go
+    TestNearest
+    Expect g:test#last_command == 'dlv test ./. -- -test.run ''TestCalculatorSubtestSuite$'' -testify.m ''TestSum'''
+  end
+
   it "runs nearest tests in subdirectory"
     view +5 mypackage/normal_test.go
     TestNearest

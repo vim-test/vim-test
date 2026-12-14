@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.10.0](https://github.com/vim-test/vim-test/compare/v3.9.0...v3.10.0) (2026-12-14)
+
+
+### Features
+
+* Support named Testify subtests in Delve TestNearest ([#954](https://github.com/vim-test/vim-test/issues/954)) ([a21dbad](https://github.com/vim-test/vim-test/commit/a21dbad19299f610065887ef3b39b2523a17b772))
+
 ## [3.9.0](https://github.com/vim-test/vim-test/compare/v3.8.0...v3.9.0) (2026-12-04)
 
 

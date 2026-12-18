@@ -43,6 +43,13 @@ function! test#go#gotest#build_position(type, position) abort
   endif
 endfunction
 
+" GOOS names from Go's internal/syslist.KnownOS, plus the umbrella unix tag.
+let s:os_tags = [
+      \ 'aix', 'android', 'darwin', 'dragonfly', 'freebsd', 'hurd', 'illumos',
+      \ 'ios', 'js', 'linux', 'nacl', 'netbsd', 'openbsd', 'plan9', 'solaris',
+      \ 'wasip1', 'windows', 'zos', 'unix',
+      \ ]
+
 function! test#go#gotest#build_args(args) abort
   if index(a:args, './...') >= 0
     return a:args
@@ -57,10 +64,9 @@ function! test#go#gotest#build_args(args) abort
     endif
     let tag = substitute(line, l:pattern, '\1', '')
     if l:tag != l:line
-      " replace OR tags with AND, since we are going to use all the tags anyway
-      let tag = substitute(l:tag, '\v\&\&|\|\||\(|\)', '', 'g')
-      for val in split(l:tag, '[, ]\+')
-        if index(l:tags, l:val) == -1
+      for val in split(l:tag, '[[:space:],()&|]\+')
+        " Forcing another OS tag can select incompatible standard-library files.
+        if index(s:os_tags, substitute(l:val, '^!', '', '')) == -1 && index(l:tags, l:val) == -1
           call add(l:tags, l:val)
         endif
       endfor

@@ -165,6 +165,24 @@ describe "GoTest"
     Expect g:test#last_command == 'go test -tags=foo,hello,world,!bar,red,black'
   end
 
+  it "leaves OS build tags to Go"
+    view +7 os_tags_test.go
+    TestNearest
+
+    Expect g:test#last_command == 'go test -run ''TestOSBuildTags$'' ./.'
+
+    TestFile
+
+    Expect g:test#last_command == 'go test'
+  end
+
+  it "keeps custom tags alongside OS build tags"
+    view +9 mixed_build_tags_test.go
+    TestNearest
+
+    Expect g:test#last_command == 'go test -tags=integration -run ''TestMixedBuildTags$'' ./.'
+  end
+
   it "runs test suite without tags"
     view +14 build_tags_test.go
     TestSuite

@@ -43,7 +43,7 @@ runners are supported:
 |       **Perl** | Prove                                                                                                              | `prove`                                                                                                                                      |
 |     **Python** | Behave, Django, Mamba, Nose, Nose2, PyTest, PyUnit, RobotFramework                                                 | `behave`, `djangotest`, `djangonose`, `mamba`, `nose`, `nose2`, `pytest`, `pyunit`, `robotframework`                                         |
 |     **Racket** | RackUnit                                                                                                           | `rackunit`                                                                                                                                   |
-|       **Ruby** | Cucumber, [M], [Minitest][minitest], Rails, RSpec, TestBench                                                       | `cucumber`, `m`, `minitest`, `rails`, `rspec`, `testbench`                                                                                   |
+|       **Ruby** | Cucumber, [M], [Minitest][minitest], Rails, RSpec, TestBench, [test-unit]                                          | `cucumber`, `m`, `minitest`, `rails`, `rspec`, `testbench`, `testunit`                                                                       |
 |       **Rust** | Cargo, cargo-nextest                                                                                               | `cargotest`, `cargonextest`                                                                                                                  |
 |      **Scala** | SBT, Bloop                                                                                                         | `sbttest`, `blooptest`                                                                                                                       |
 |      **Shell** | Bats, ShellSpec                                                                                                    | `bats`, `shellspec`                                                                                                                          |
@@ -667,6 +667,25 @@ If your binstubs are not instrumented with spring, you can turn on using the `sp
 let test#ruby#use_spring_binstub = 1
 ```
 
+test-unit and Minitest name test files in the same way. The `testunit` runner
+takes a test file when one of these is true:
+
+* The file has `Test::Unit::TestCase`.
+* The project has `.test-unit` or `test-unit.yml`.
+* The project names the test-unit gem in `Gemfile`, `gems.rb` or a gemspec.
+
+It runs the tests with the first of these that the project has:
+
+* `test/run.rb`, `test/run-test.rb` or `test/run_test.rb`: `ruby test/run.rb`
+* `Rake::TestTask` in `Rakefile`: `rake test`
+* None of them: `test-unit`
+
+The runner adds no option to the `test-unit` command. Put options such as
+`-Ilib` in `.test-unit`.
+
+The Minitest runner took these files before. To keep it for them, leave
+`ruby#testunit` out of [the runners to load](#choosing-which-runners-to-load).
+
 #### JavaScript
 
 Test runner detection for JavaScript works by checking imports in test files and package.json dependencies. If you have globally installed the runner make sure it's also listed in the dependencies or imported in the test file. When you have multiple runners listed in the package.json dependencies you can specify a runner like so:
@@ -915,6 +934,7 @@ The gem is available as open source under the terms of the [MIT License](https:/
 [AsyncRun]: https://github.com/skywind3000/asyncrun.vim
 [MakeGreen]: https://github.com/reinh/vim-makegreen
 [M]: http://github.com/qrush/m
+[test-unit]: https://test-unit.github.io/
 [projectionist.vim]: https://github.com/tpope/vim-projectionist
 [Kitty]: https://github.com/kovidgoyal/kitty
 [Shtuff]: https://github.com/jfly/shtuff

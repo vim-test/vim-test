@@ -331,6 +331,9 @@ for example:
                                                 *test-:TestBench*
 :TestBench [args]  	         Uses the TestBench `bench` command.
 
+                                                *test-:TestUnit*
+:TestUnit [args]             Uses the `ruby` `test/run.rb`, `rake` or `test-unit` command.
+
                                                 *test-:FlutterTest*
 :FlutterTest [args]  	         Uses the `flutter` `test` command.
 
@@ -873,6 +876,27 @@ supports pipenv as well and will respectively use `pipenv run python -m unittest
 `pipenv run python -m nosetests` if there is a `Pipfile`. It also supports pdm as well and will
 use `poetry run pytest` if there is a `pdm.lock` file. All runners except
 `djangotest` support uv and will use `uv run` if there is a `uv.lock` file.
+
+TEST-UNIT                                       *test-test-unit*
+
+test-unit and Minitest name test files in the same way. The `testunit` runner
+takes a test file when one of these is true:
+
+- The file has `Test::Unit::TestCase`.
+- The project has `.test-unit` or `test-unit.yml`.
+- The project names the test-unit gem in `Gemfile`, `gems.rb` or a gemspec.
+
+It runs the tests with the first of these that the project has:
+
+- `test/run.rb`, `test/run-test.rb` or `test/run_test.rb`: `ruby test/run.rb`
+- `Rake::TestTask` in `Rakefile`: `rake test`
+- None of them: `test-unit`
+
+The runner adds no option to the `test-unit` command. Put options such as
+`-Ilib` in `.test-unit`.
+
+The Minitest runner took these files before. To keep it for them, leave
+`ruby#testunit` out of `g:test#enabled_runners`.
 
 PROJECTIONIST INTEGRATION                       *test-projectionist*
 

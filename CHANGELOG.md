@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.11.0](https://github.com/vim-test/vim-test/compare/v3.10.0...v3.11.0) (2026-12-22)
+
+
+### Features
+
+* **ruby:** add a runner for test-unit ([#966](https://github.com/vim-test/vim-test/issues/966)) ([6d969cf](https://github.com/vim-test/vim-test/commit/6d969cf10d22021365fad8ebd7520cf1c697dec6))
+
+
+### Bug Fixes
+
+* **go:** leave OS build tags to Go ([#963](https://github.com/vim-test/vim-test/issues/963)) ([0a8efcf](https://github.com/vim-test/vim-test/commit/0a8efcf1100508698297ab690017193c80dca3fb))
+
 ## [3.10.0](https://github.com/vim-test/vim-test/compare/v3.9.0...v3.10.0) (2026-12-14)
 
 

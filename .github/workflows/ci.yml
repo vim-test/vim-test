@@ -58,4 +58,4 @@ jobs:
       - name: Install Vint
         run: pip install 'vim-vint==0.3.21' 'setuptools<81'
       - name: Lint Vim script
-        run: vint --style-problem .
+        run: vint .

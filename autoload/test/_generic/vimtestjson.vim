@@ -1,5 +1,5 @@
 function! test#_generic#vimtestjson#get_vimtest_json(directory) abort
-  let l:file = a:directory .. '/.vimtest.json'
+  let l:file = a:directory . '/.vimtest.json'
   if filereadable(l:file)
     return l:file
   endif

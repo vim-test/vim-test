@@ -86,6 +86,5 @@ When updating an existing test runner, keep the same checklist as for new runner
 - Run all tests: `vim-flavor test spec/`
 - Run specific test file: `vim-flavor test spec/[filename]_spec.vim`
 - Test fixtures in `spec/fixtures/` provide examples for each supported test runner
-- Lint the Vim script in `autoload/` and `plugin/` against Vint
 
 By contributing to vim-test, you agree that your contributions will be licensed under the [MIT License](https://opensource.org/license/MIT).

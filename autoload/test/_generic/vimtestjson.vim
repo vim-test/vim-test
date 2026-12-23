@@ -27,7 +27,7 @@ function! test#_generic#vimtestjson#build_args(args) abort
 endfunction
 
 function! test#_generic#vimtestjson#executable() abort
-  let l:json = readfile(s:vimtest_json)->join()->json_decode()
+  let l:json = json_decode(join(readfile(s:vimtest_json)))
   return l:json['command']
 endfunction
 

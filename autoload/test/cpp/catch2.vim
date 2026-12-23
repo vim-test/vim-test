@@ -31,13 +31,13 @@ endif
 let s:is_suite = v:false
 
 " Returns true if the given file belongs to your test runner
-function! test#cpp#catch2#test_file(file)
+function! test#cpp#catch2#test_file(file) abort
   return a:file =~# g:test#cpp#catch2#file_pattern
 endfunction
 
 " Returns test runner's arguments(as a list) which will run the current file and/or line
 " position: a dictionary with the file, line and col
-function! test#cpp#catch2#build_position(type, position)
+function! test#cpp#catch2#build_position(type, position) abort
     if a:type ==# 'nearest'
         let name = s:nearest_test(a:position)
         return map(name,'shellescape(v:val)') "Since name may have spaces in it
@@ -67,12 +67,12 @@ endfunction
 
 
 " Returns processed args (if you need to do any processing)
-function! test#cpp#catch2#build_args(args)
+function! test#cpp#catch2#build_args(args) abort
   return a:args
 endfunction
 
 " Returns the executable of your test runner
-function! test#cpp#catch2#executable()
+function! test#cpp#catch2#executable() abort
     " Take advantage of the fact this will get called after test#cpp#catch2#build_position
     if s:is_suite
         let s:is_suite = v:false

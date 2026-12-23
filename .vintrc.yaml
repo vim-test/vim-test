@@ -1,3 +1,6 @@
 cmdargs:
-  severity: error
+  severity: warning
   color: true
+policies:
+  ProhibitUnnecessaryDoubleQuote:
+    enabled: no

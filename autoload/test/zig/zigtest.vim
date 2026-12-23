@@ -24,7 +24,7 @@ function! test#zig#zigtest#build_position(type, position) abort
   endif
 endfunction
 
-function! test#zig#zigtest#build_args(args)
+function! test#zig#zigtest#build_args(args) abort
   if empty(filter(copy(a:args), 'test#base#file_exists(v:val)'))
     call add(a:args, 'build test')
   endif

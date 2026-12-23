@@ -39,7 +39,7 @@ function! test#groovy#maventest#executable() abort
   return strlen(maven_wrapper) ? ('./' . maven_wrapper) : 'mvn'
 endfunction
 
-function! s:get_groovy_package(filepath)
+function! s:get_groovy_package(filepath) abort
   " abspath to sourcefile
   let abspath = fnamemodify(a:filepath, ':p')
   let abspath = substitute(a:filepath, '\\', '/', 'g')
@@ -51,7 +51,7 @@ function! s:get_groovy_package(filepath)
   return groovy_package
 endfunction
 
-function! s:maven_project_directory(filename)
+function! s:maven_project_directory(filename) abort
   let project_dir = fnamemodify(findfile('pom.xml', fnamemodify(a:filename, ':p:h') . ';'), ':h')
   let maven_wrapper = strlen(project_dir) ? s:maven_wrapper_path(fnamemodify(project_dir, ':p')) : ''
   if strlen(maven_wrapper)
@@ -63,12 +63,12 @@ function! s:maven_project_directory(filename)
   endif
 endfunction
 
-function! s:maven_module_directory(filename)
+function! s:maven_module_directory(filename) abort
   let build_maven = findfile('pom.xml', fnamemodify(a:filename, ':p:h') . ';')
   return strlen(build_maven) ? fnamemodify(build_maven, ':h') : ''
 endfunction
 
-function! s:maven_wrapper_path(project_dir)
+function! s:maven_wrapper_path(project_dir) abort
   return findfile(s:maven_wrapper_filename(), a:project_dir . ';')
 endfunction
 

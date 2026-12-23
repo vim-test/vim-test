@@ -27,7 +27,7 @@ function! test#php#phpunit#build_position(type, position) abort
   if a:type ==# 'nearest'
     let name = s:nearest_test(a:position)
     if !empty(name) | let name = '--filter '.shellescape('::'.name, 1) | endif
-    if !empty(name) && test#php#phpunit#executable() =~ 'paratest'
+    if !empty(name) && test#php#phpunit#executable() =~# 'paratest'
       let name = '--functional '. name
     endif
     return [name, a:position['file']]
@@ -69,7 +69,7 @@ function! s:nearest_test(position) abort
   let name = test#base#nearest_test(a:position, g:test#php#phpunit#test_patterns)
 
   " If we found the '@test' docblock
-  if !empty(name['test']) && ('@test' == name['test'][0] || '#' == name['test'][0][0])
+  if !empty(name['test']) && ('@test' ==# name['test'][0] || '#' ==# name['test'][0][0])
     " Search forward for the first declared public method
     let name = test#base#nearest_test_in_lines(
       \ a:position['file'],

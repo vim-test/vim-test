@@ -33,7 +33,7 @@ let s:yarn_command = '\<yarn\>'
 function! test#javascript#playwright#build_args(args) abort
   if exists('g:test#javascript#playwright#executable')
     \ && g:test#javascript#playwright#executable =~# s:yarn_command
-    return filter(a:args, 'v:val != "--"')
+    return filter(a:args, 'v:val !=# "--"')
   else
     return a:args
   endif

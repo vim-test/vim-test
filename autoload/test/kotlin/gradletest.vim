@@ -27,7 +27,7 @@ function! test#kotlin#gradletest#build_args(args) abort
   return a:args
 endfunction
 
-function! s:get_module(filepath)
+function! s:get_module(filepath) abort
   let project_dir = s:GetKotlinProjectDirectory(a:filepath)
   let l:parent = fnamemodify(project_dir, ':p:h:h')
   if filereadable(l:parent. "/build.gradle") || filereadable(l:parent. "/build.gradle.kts") " check if the parent dir has build.gradle or build.gradle.kts
@@ -37,7 +37,7 @@ function! s:get_module(filepath)
   endif
 endfunction
 
-function! s:GetKotlinProjectDirectory(filepath)
+function! s:GetKotlinProjectDirectory(filepath) abort
     let buildFile = s:GetBuildFile(a:filepath)
     if strlen(l:buildFile) > 0
         return fnamemodify(l:buildFile, ':h')
@@ -46,7 +46,7 @@ function! s:GetKotlinProjectDirectory(filepath)
     endif
 endfunction
 
-function! s:GetBuildFile(pwd)
+function! s:GetBuildFile(pwd) abort
     if a:pwd ==# "\/"
         return 0
     else

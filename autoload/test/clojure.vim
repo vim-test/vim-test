@@ -10,7 +10,7 @@ let s:ns_word = '['.s:symbol_chars.'.]+' " Namespaces can also have dots
 "  (deftest ...)
 "  (clojure.test/deftest ...)
 "
-function! s:patterns(name)
+function! s:patterns(name) abort
 	let l:prefix = s:line_start.'\(\s*'
 	let l:suffix = '\s+('.s:word.')'
 	let l:qualified_name = s:ns_word.'\/'.a:name

@@ -5,7 +5,7 @@ end
 function! test#clojure#fireplacetest#test_file(file) abort
   if exists('g:test#clojure#runner') && g:test#clojure#runner ==# 'fireplacetest'
     return 1
-  elseif exists("g:test#clojure#runner") && g:test#clojure#runner != 'fireplacetest'
+  elseif exists("g:test#clojure#runner") && g:test#clojure#runner !=# 'fireplacetest'
     return 0
   endif
   return s:has_fireplace() && a:file =~# g:test#clojure#fireplacetest#file_pattern

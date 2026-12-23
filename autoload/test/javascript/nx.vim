@@ -51,7 +51,7 @@ let s:yarn_command = '\<yarn\>'
 function! test#javascript#nx#build_args(args) abort
   if exists('g:test#javascript#nx#executable')
     \ && g:test#javascript#nx#executable =~# s:yarn_command
-    return filter(a:args, 'v:val != "--"')
+    return filter(a:args, 'v:val !=# "--"')
   else
     return a:args
   endif

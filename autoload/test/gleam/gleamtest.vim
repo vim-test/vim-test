@@ -16,7 +16,7 @@ function! test#gleam#gleamtest#build_position(type, position) abort
   endif
 endfunction
 
-function! test#gleam#gleamtest#build_args(args)
+function! test#gleam#gleamtest#build_args(args) abort
   if empty(filter(copy(a:args), 'test#base#file_exists(v:val)'))
     call add(a:args, 'test')
   endif

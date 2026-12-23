@@ -36,7 +36,7 @@ function! test#groovy#gradletest#executable() abort
   return strlen(gradle_wrapper) ? ('./' . gradle_wrapper . ' test') : 'gradle test'
 endfunction
 
-function! s:gradle_project_directory(filename)
+function! s:gradle_project_directory(filename) abort
   let project_dir = fnamemodify(findfile('build.gradle', fnamemodify(a:filename, ':p:h') . ';'), ':h')
   let gradle_wrapper = strlen(project_dir) ? s:gradle_wrapper_path(fnamemodify(project_dir, ':p')) : ''
   if strlen(gradle_wrapper)
@@ -48,12 +48,12 @@ function! s:gradle_project_directory(filename)
   endif
 endfunction
 
-function! s:gradle_module_directory(filename)
+function! s:gradle_module_directory(filename) abort
   let build_gradle = findfile('build.gradle', fnamemodify(a:filename, ':p:h') . ';')
   return strlen(build_gradle) ? fnamemodify(build_gradle, ':h') : ''
 endfunction
 
-function! s:gradle_wrapper_path(project_dir)
+function! s:gradle_wrapper_path(project_dir) abort
   return findfile(s:gradle_wrapper_filename(), a:project_dir . ';')
 endfunction
 

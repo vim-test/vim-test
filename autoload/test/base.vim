@@ -133,7 +133,7 @@ function! test#base#nearest_test_in_lines(filename, from_line, to_line, patterns
   let test_line    = -1
   let last_namespace_line = -1
   let is_namespace_with_same_indent_allowed = get(configuration, 'namespaces_with_same_indent', 0)
-  let match_index = a:patterns->get('whole_match', 0) ? 0 : 1
+  let match_index = get(a:patterns, 'whole_match', 0) ? 0 : 1
 
   let l:filename = substitute(a:filename, '\v\\([()$ ])', '\1', 'g')
   let is_reverse = '$' == a:from_line ? 1 : a:from_line > a:to_line

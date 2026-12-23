@@ -58,9 +58,10 @@ function! test#javascript#determine_executable(cmd) abort
   endif
 endfunction
 
-function! s:has_import_style(source, before, target, after = '') abort
+function! s:has_import_style(source, before, target, ...) abort
+  let l:after = a:0 > 0 ? a:1 : ''
   let l:target = escape(a:target, '\.^$~[]')
   let l:quote_styles = '[''"`]'
-  let l:pattern = a:before . l:quote_styles . l:target . l:quote_styles . a:after
+  let l:pattern = a:before . l:quote_styles . l:target . l:quote_styles . l:after
   return a:source =~# l:pattern
 endfunction

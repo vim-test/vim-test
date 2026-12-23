@@ -1,5 +1,5 @@
 function! test#_generic#vimtestjson#get_vimtest_json(directory) abort
-  let l:file = a:directory .. '/.vimtest.json'
+  let l:file = a:directory . '/.vimtest.json'
   if filereadable(l:file)
     return l:file
   endif
@@ -27,7 +27,7 @@ function! test#_generic#vimtestjson#build_args(args) abort
 endfunction
 
 function! test#_generic#vimtestjson#executable() abort
-  let l:json = readfile(s:vimtest_json)->join()->json_decode()
+  let l:json = json_decode(join(readfile(s:vimtest_json)))
   return l:json['command']
 endfunction
 

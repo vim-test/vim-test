@@ -11,7 +11,7 @@ Thank you for your interest in contributing to vim-test! This document provides 
 
 - Only use Vimscript
 - Neovim specific functions can be used if there is fallback functionality for Vim
-- Keep syntax compatible with [Vint](https://github.com/Vimjas/vint), do not use `..` string concatenation, `->` method calls, or optional function arguments.
+- Keep syntax compatible with [Vint](https://github.com/Vimjas/vint), do not use `..` string concatenation, `->` method calls, or optional function arguments
 
 ## Design Principles
 

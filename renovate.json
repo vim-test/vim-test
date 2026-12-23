@@ -3,6 +3,7 @@
  "extends": [
    "config:recommended"
  ],
+ "minimumReleaseAge": "2 weeks",
  "enabledManagers": [
    "github-actions",
    "ruby-version"

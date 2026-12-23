@@ -26,6 +26,7 @@ function! test#javascript#vuetestutils#build_position(type, position) abort
   endif
 endfunction
 
+let s:yarn_command = '\<yarn\>'
 function! test#javascript#vuetestutils#build_args(args) abort
   if exists('g:test#javascript#vuetestutils#executable')
     \ && g:test#javascript#vuetestutils#executable =~# s:yarn_command

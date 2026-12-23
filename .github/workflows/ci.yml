@@ -58,11 +58,4 @@ jobs:
       - name: Install Vint
         run: pip install 'vim-vint==0.3.21' 'setuptools<81'
       - name: Lint Vim script
-        run: |
-          # Exclude the files with modern syntax which doesn't parse
-          git ls-files 'autoload/*.vim' 'plugin/*.vim' \
-            | grep -v -e 'autoload/test/_generic/vimtestjson.vim' \
-                      -e 'autoload/test/base.vim' \
-                      -e 'autoload/test/javascript.vim' \
-                      -e 'autoload/test/strategy.vim' \
-            | xargs vint
+        run: git ls-files 'autoload/*.vim' 'plugin/*.vim' | xargs vint

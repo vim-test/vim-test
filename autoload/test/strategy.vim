@@ -312,7 +312,7 @@ function! test#strategy#wezterm(cmd) abort
     let g:test#wezterm#pane_id = l:output[0]
   endif
 
-  call system([l:wezterm, "cli", "send-text", "--no-paste", "--pane-id", g:test#wezterm#pane_id, a:cmd . ""])
+  call system([l:wezterm, "cli", "send-text", "--no-paste", "--pane-id", g:test#wezterm#pane_id, a:cmd . "\r"])
 endfunction
 
 function! s:execute_with_compiler(cmd, script) abort

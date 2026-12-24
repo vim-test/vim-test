@@ -5,7 +5,7 @@ end
 function! test#clojure#leintest#test_file(file) abort
   if exists('g:test#clojure#runner') && g:test#clojure#runner ==# 'leintest'
     return 1
-  elseif exists("g:test#clojure#runner") && g:test#clojure#runner != 'leintest'
+  elseif exists("g:test#clojure#runner") && g:test#clojure#runner !=# 'leintest'
     return 0
   endif
   let l:project_clj = findfile('project.clj', fnamemodify(a:file, ':p').';')

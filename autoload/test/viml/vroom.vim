@@ -7,9 +7,9 @@ function! test#viml#vroom#test_file(file) abort
 endfunction
 
 function! test#viml#vroom#build_position(type, position) abort
-  if a:type == 'nearest' || a:type == 'file'
+  if a:type ==# 'nearest' || a:type ==# 'file'
     return [a:position.file]
-  elseif a:type == 'suite'
+  elseif a:type ==# 'suite'
     return ['--crawl', fnamemodify(a:position.file, ':h')]
   endif
 endfunction

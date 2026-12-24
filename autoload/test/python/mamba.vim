@@ -2,7 +2,7 @@ if !exists('g:test#python#mamba#file_pattern')
   let g:test#python#mamba#file_pattern = '_spec\.py$'
 endif
 
-function! test#python#mamba#test_file(file)
+function! test#python#mamba#test_file(file) abort
   if fnamemodify(a:file, ':t') =~# g:test#python#mamba#file_pattern
     if exists('g:test#python#runner')
       return g:test#python#runner ==# 'mamba'

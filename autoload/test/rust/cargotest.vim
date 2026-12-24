@@ -23,7 +23,7 @@ endif
 function! test#rust#cargotest#test_file(file) abort
   if a:file =~# g:test#rust#cargotest#file_pattern
     if exists('g:test#rust#runner')
-        return g:test#rust#runner == 'cargotest'
+        return g:test#rust#runner ==# 'cargotest'
     else
       return v:true
     endif
@@ -98,7 +98,7 @@ function! s:nearest_test(position) abort
   let name = test#base#nearest_test(a:position, g:test#rust#cargotest#test_patterns)
 
   " If we didn't find the '#[test]' attribute, return empty
-  if empty(name['test']) || name['test'][0] !~ '#\[.*'
+  if empty(name['test']) || name['test'][0] !~# '#\[.*'
     return ''
   endif
 
@@ -126,7 +126,7 @@ function! s:test_namespace(filename) abort
   let l:is_bin = v:false
 
   " 'src/bin' is a special dir for executables, not a module
-  if get(l:modules, 1, '') == 'bin'
+  if get(l:modules, 1, '') ==# 'bin'
     call remove(l:modules, 1)
     let l:is_bin = v:true
   endif
@@ -147,8 +147,8 @@ function! s:test_namespace(filename) abort
           " use package name, if present
           let l:section = ''
           for line in readfile(l:cargo_toml)
-            if line =~ '\[.\+\]' | let l:section = line | endif
-              if l:section == '[package]' && line =~ 'name'
+            if line =~# '\[.\+\]' | let l:section = line | endif
+              if l:section ==# '[package]' && line =~# 'name'
               let l:package = matchstr(line, '"\zs[^"]*\ze"')
 
               break
@@ -166,7 +166,7 @@ function! s:test_namespace(filename) abort
   endif
 
   " Build up tests module namespace
-  if l:modules[0] == 'tests' && len(l:modules) == 2
+  if l:modules[0] ==# 'tests' && len(l:modules) ==# 2
     return [l:package, l:bin, '']
   else
     let l:modules = l:modules[1:]

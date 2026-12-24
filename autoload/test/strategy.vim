@@ -1,3 +1,7 @@
+" Buffer-local BufDelete autocmds (defined per terminal buffer) live in this group
+augroup test#strategy#bufdelete
+augroup END
+
 function! test#strategy#vimscript(cmd) abort
   execute a:cmd
 endfunction
@@ -102,7 +106,7 @@ endfunction
 
 function! test#strategy#neovim(cmd) abort
   call s:neovim_new_term(a:cmd)
-  au BufDelete <buffer> ++nested wincmd p " switch back to last window
+  autocmd test#strategy#bufdelete BufDelete <buffer> ++nested wincmd p " switch back to last window
   if !get(g:, 'test#neovim#start_normal', 0)
     startinsert
   endif
@@ -124,10 +128,10 @@ function! test#strategy#neovim_sticky(cmd) abort
     call win_gotoid(l:current_window)
   else
     if !get(g:, 'test#preserve_screen', 1)
-      let l:cmd = [&shell == 'cmd.exe' ? 'cls': 'clear'] + l:cmd
+      let l:cmd = [&shell ==# 'cmd.exe' ? 'cls': 'clear'] + l:cmd
     endif
     if get(g:, 'test#neovim_sticky#kill_previous', 0)
-      let l:cmd = [""] + l:cmd
+      let l:cmd = ["\<C-C>"] + l:cmd
     endif
   endif
   call setbufvar(l:buffers[0].bufnr, l:tag, 1)
@@ -159,7 +163,7 @@ function! test#strategy#vimterminal(cmd) abort
   let term_position = get(g:, 'test#vim#term_position', 'botright')
   execute term_position . ' new'
   call term_start(!s:Windows() ? ['/bin/sh', '-c', a:cmd] : ['cmd.exe', '/c', a:cmd], {'curwin': 1, 'term_name': a:cmd})
-  au BufDelete <buffer> ++nested wincmd p " switch back to last window
+  autocmd test#strategy#bufdelete BufDelete <buffer> ++nested wincmd p " switch back to last window
   nnoremap <buffer> <Enter> :bd<CR>
   redraw
   echo "Press <Enter> to exit test runner terminal (<Ctrl-C> first if command is still running)"

@@ -136,7 +136,7 @@ function! test#base#nearest_test_in_lines(filename, from_line, to_line, patterns
   let match_index = get(a:patterns, 'whole_match', 0) ? 0 : 1
 
   let l:filename = substitute(a:filename, '\v\\([()$ ])', '\1', 'g')
-  let is_reverse = '$' == a:from_line ? 1 : a:from_line > a:to_line
+  let is_reverse = '$' ==# a:from_line ? 1 : a:from_line > a:to_line
   let lines = is_reverse
     \ ? reverse(getbufline(l:filename, a:to_line, a:from_line))
     \ : getbufline(l:filename, a:from_line, a:to_line)
@@ -161,11 +161,11 @@ function! test#base#nearest_test_in_lines(filename, from_line, to_line, patterns
         let namespace = []
         let last_namespace_line = -1
       endif
-      call add(test, filter(test_match[match_index:], '!empty(v:val)')[0])
+      call add(test, filter(test_match[(match_index):], '!empty(v:val)')[0])
       let last_indent = indent
       let test_line   = current_line
     elseif !empty(namespace_match) && (is_namespace_with_same_indent_allowed || (indent < last_indent || last_indent == -1))
-      call add(namespace, filter(namespace_match[match_index:], '!empty(v:val)')[0])
+      call add(namespace, filter(namespace_match[(match_index):], '!empty(v:val)')[0])
       let last_indent = indent
       let last_namespace_line = current_line
     endif

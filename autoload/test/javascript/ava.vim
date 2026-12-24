@@ -13,13 +13,13 @@ function! test#javascript#ava#test_file(file) abort
 endfunction
 
 function! test#javascript#ava#build_position(type, position) abort
-  if a:type == 'nearest'
+  if a:type ==# 'nearest'
     let name = s:nearest_test(a:position)
     if !empty(name)
       let name = '--match='.shellescape(name, 1)
     endif
     return [a:position['file'], name]
-  elseif a:type == 'file'
+  elseif a:type ==# 'file'
     return [a:position['file']]
   else
     return []
@@ -40,7 +40,7 @@ function! test#javascript#ava#executable() abort
   return test#javascript#determine_executable('ava')
 endfunction
 
-function! s:nearest_test(position)
+function! s:nearest_test(position) abort
   let name = test#base#nearest_test(a:position, g:test#javascript#patterns)
   return test#base#escape_regex(join(name['namespace'] + name['test']))
 endfunction

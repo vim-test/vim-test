@@ -37,7 +37,7 @@ function! test#javascript#vitest#build_args(args, color) abort
 
   if exists('g:test#javascript#vitest#executable')
     \ && g:test#javascript#vitest#executable =~# s:yarn_command
-    return filter(args, 'v:val != "--"')
+    return filter(args, 'v:val !=# "--"')
   else
     return args
   endif

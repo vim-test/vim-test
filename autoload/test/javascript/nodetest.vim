@@ -38,7 +38,7 @@ function! test#javascript#nodetest#executable() abort
   return 'node'
 endfunction
 
-function! s:nearest_test(position)
+function! s:nearest_test(position) abort
   let name = test#base#nearest_test(a:position, g:test#javascript#patterns)
   return test#base#escape_regex(join(name['namespace'] + name['test']))
 endfunction

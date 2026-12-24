@@ -91,7 +91,7 @@ function! s:nearest_testify(position) abort
   let names = [name]
   for call in subtest['namespace'] + subtest['test']
     let literal = matchlist(call, run_prefix.'"([^"\\]+)"\s*,')
-    if empty(literal) || literal[1] =~ '/'
+    if empty(literal) || literal[1] =~# '/'
       return [name]
     endif
     call add(names, literal[1])

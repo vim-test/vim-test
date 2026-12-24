@@ -45,7 +45,7 @@ function! s:get_import_path(filepath) abort
   let top_level_module = fnamemodify(a:filepath, ':h')
   " Iterate up directories to find the highest __init__.py
   while filereadable(findfile('__init__.py', top_level_module))
-    if top_level_module == "."
+    if top_level_module ==# "."
       return s:replace_slashes(path)
     endif
     let top_level_module = fnamemodify(top_level_module, ':h')
@@ -64,7 +64,7 @@ function! s:replace_slashes(path) abort
   return path
 endfunction
 
-func s:trim(str) abort
+function! s:trim(str) abort
   return matchstr(a:str,'^\.*\zs.\{-}\ze\s*$')
 endfunc
 

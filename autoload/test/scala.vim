@@ -12,7 +12,7 @@ function! test#scala#test_file(runner, file_pattern, file) abort
     if exists('g:test#scala#runner')
       return a:runner == g:test#scala#runner
     else "default runner
-      return a:runner == 'sbttest'
+      return a:runner ==# 'sbttest'
     endif
   endif
 endfunction

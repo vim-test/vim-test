@@ -12,7 +12,7 @@ function! test#haskell#test_file(runner, file_pattern, file) abort
     if exists('g:test#haskell#runner')
       return a:runner == g:test#haskell#runner
     else "default runner
-      return a:runner == 'stacktest'
+      return a:runner ==# 'stacktest'
     endif
   endif
 endfunction

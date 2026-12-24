@@ -5,7 +5,7 @@ endif
 function! test#java#maventest#test_file(file) abort
     if exists('g:test#java#runner') && g:test#java#runner ==# 'maventest'
         return 1
-    elseif exists("g:test#java#runner") && g:test#java#runner != 'maventest'
+    elseif exists("g:test#java#runner") && g:test#java#runner !=# 'maventest'
         return 0
     endif
     let l:pomFile = s:GetPomFile(a:file)
@@ -75,7 +75,7 @@ function! test#java#maventest#executable() abort
   endif
 endfunction
 
-function! s:get_java_package(filepath)
+function! s:get_java_package(filepath) abort
   " abspath to sourcefile
   let abspath = fnamemodify(a:filepath, ':p')
   let abspath = substitute(a:filepath, '\\', '/', 'g')
@@ -87,7 +87,7 @@ function! s:get_java_package(filepath)
   return java_package
 endfunction
 
-function! s:get_maven_module(filepath)
+function! s:get_maven_module(filepath) abort
   let project_dir = s:GetJavaProjectDirectory(a:filepath)
   let l:parent = fnamemodify(project_dir, ':p:h:h')
 
@@ -98,7 +98,7 @@ function! s:get_maven_module(filepath)
   endif
 endfunction
 
-function! s:GetJavaProjectDirectory(filepath)
+function! s:GetJavaProjectDirectory(filepath) abort
     let pomFile = s:GetPomFile(a:filepath)
     if strlen(l:pomFile) > 0
         return fnamemodify(l:pomFile, ':h')
@@ -107,7 +107,7 @@ function! s:GetJavaProjectDirectory(filepath)
     endif
 endfunction
 
-function! s:PomFilename(dir)
+function! s:PomFilename(dir) abort
     let l:fn = a:dir . "/pom.xml"
     if filereadable(expand(l:fn))
         return l:fn
@@ -115,11 +115,11 @@ function! s:PomFilename(dir)
     return ''
 endfunction
 
-function! s:GetFileParentDir(file)
+function! s:GetFileParentDir(file) abort
     return fnamemodify(a:file, ':h')
 endfunction
 
-function! s:GetPomFile(pwd)
+function! s:GetPomFile(pwd) abort
     if a:pwd ==# "\/"
         return 0
     endif

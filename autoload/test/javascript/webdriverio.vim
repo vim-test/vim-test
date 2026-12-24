@@ -22,7 +22,7 @@ function! test#javascript#webdriverio#test_file(file) abort
 endfunction
 
 function! test#javascript#webdriverio#build_position(type, position) abort
-  if a:type == 'nearest' || a:type == 'file'
+  if a:type ==# 'nearest' || a:type ==# 'file'
     return ["--spec", a:position['file']]
   else
     return []

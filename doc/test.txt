@@ -532,6 +532,10 @@ inside Vim GUIs isn't that nice).
   " or
   let test#strategy = 'ghostty'
 <
+The 'iterm' strategy writes to the current iTerm2 session. If you run Vim
+inside iTerm2, this sends the command back to Vim. To run tests in another
+tab, use |test-shtuff| and start the receiver in that tab.
+
 Kitty ~
 
 If you want to run commands in a Kitty terminal window you can use this
@@ -562,25 +566,21 @@ You can then use this strategy this way:
   let test#strategy = 'kitty'
 <
 
-Shtuff ~
+Shtuff                                          *test-shtuff*
 
 This strategy lets you run commands in a remote terminal without needing tools
 like tmux or special terminals such as Kitty.
 
-Before you can run tests using this strategy, you will need to have a terminal
-setup as a receiver, and also you'll need to set `g:shtuff_receiver` in your
-vimrc file.
-
-In your terminal of choice:
-
+Install Shtuff and open a second tab. In that tab, change to the project
+directory and start the receiver:
 >
-$ shtuff as devrunner
+  $ shtuff as devrunner
 <
 
 And in your vimrc:
-
 >
-let g:shtuff_receiver = 'devrunner'
+  let test#strategy = 'shtuff'
+  let g:shtuff_receiver = 'devrunner'
 <
 
 asyncrun_background | asyncrun_background_term ~

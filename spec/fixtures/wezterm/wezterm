@@ -1,0 +1,25 @@
+#!/bin/sh
+state=$(cat "$WEZTERM_MOCK_DIR/state")
+
+case "$2" in
+  list)
+    if [ "$state" = live ]; then
+      printf '[{"pane_id":1},{"pane_id":2}]\n'
+    else
+      printf '[{"pane_id":1},{"pane_id":9}]\n'
+    fi
+    ;;
+  get-pane-direction)
+    printf '9\n'
+    ;;
+  split-pane)
+    printf 'split %s\n' "$4" >> "$WEZTERM_MOCK_DIR/calls"
+    [ "$state" != split-error ] || exit 1
+    printf '3\n'
+    ;;
+  send-text)
+    printf 'send %s\n' "$5" >> "$WEZTERM_MOCK_DIR/calls"
+    ;;
+  activate-pane) ;;
+  *) exit 2 ;;
+esac

@@ -183,6 +183,17 @@ describe "GoTest"
     Expect g:test#last_command == 'go test -tags=integration -run ''TestMixedBuildTags$'' ./.'
   end
 
+  it "keeps custom tags without forcing target architecture tags"
+    view +10 arch_tags_test.go
+    TestNearest
+
+    Expect g:test#last_command == 'go test -tags=integration -run ''TestArchBuildTags$'' ./.'
+
+    TestFile
+
+    Expect g:test#last_command == 'go test -tags=integration'
+  end
+
   it "runs test suite without tags"
     view +14 build_tags_test.go
     TestSuite

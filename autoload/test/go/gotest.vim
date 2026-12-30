@@ -43,11 +43,15 @@ function! test#go#gotest#build_position(type, position) abort
   endif
 endfunction
 
-" GOOS names from Go's internal/syslist.KnownOS, plus the umbrella unix tag.
-let s:os_tags = [
+" Target names from Go's internal/syslist KnownOS and KnownArch, plus unix.
+let s:platform_tags = [
       \ 'aix', 'android', 'darwin', 'dragonfly', 'freebsd', 'hurd', 'illumos',
       \ 'ios', 'js', 'linux', 'nacl', 'netbsd', 'openbsd', 'plan9', 'solaris',
       \ 'wasip1', 'windows', 'zos', 'unix',
+      \ '386', 'amd64', 'amd64p32', 'arm', 'armbe', 'arm64', 'arm64be', 'loong64',
+      \ 'mips', 'mipsle', 'mips64', 'mips64le', 'mips64p32', 'mips64p32le',
+      \ 'ppc', 'ppc64', 'ppc64le', 'riscv', 'riscv64', 's390', 's390x',
+      \ 'sparc', 'sparc64', 'wasm',
       \ ]
 
 function! test#go#gotest#build_args(args) abort
@@ -65,8 +69,8 @@ function! test#go#gotest#build_args(args) abort
     let tag = substitute(line, l:pattern, '\1', '')
     if l:tag != l:line
       for val in split(l:tag, '[[:space:],()&|]\+')
-        " Forcing another OS tag can select incompatible standard-library files.
-        if index(s:os_tags, substitute(l:val, '^!', '', '')) == -1 && index(l:tags, l:val) == -1
+        " Forcing another platform tag can select incompatible standard-library files.
+        if index(s:platform_tags, substitute(l:val, '^!', '', '')) == -1 && index(l:tags, l:val) == -1
           call add(l:tags, l:val)
         endif
       endfor

@@ -43,7 +43,7 @@ function! test#go#gotest#build_position(type, position) abort
   endif
 endfunction
 
-" Target names from Go's internal/syslist KnownOS and KnownArch, plus unix.
+" Target names from internal/syslist and feature tags from go help buildconstraint.
 let s:platform_tags = [
       \ 'aix', 'android', 'darwin', 'dragonfly', 'freebsd', 'hurd', 'illumos',
       \ 'ios', 'js', 'linux', 'nacl', 'netbsd', 'openbsd', 'plan9', 'solaris',
@@ -52,6 +52,17 @@ let s:platform_tags = [
       \ 'mips', 'mipsle', 'mips64', 'mips64le', 'mips64p32', 'mips64p32le',
       \ 'ppc', 'ppc64', 'ppc64le', 'riscv', 'riscv64', 's390', 's390x',
       \ 'sparc', 'sparc64', 'wasm',
+      \ '386.387', '386.sse2', 'amd64.v1', 'amd64.v2', 'amd64.v3', 'amd64.v4',
+      \ 'arm.5', 'arm.6', 'arm.7', 'arm64.v8.0', 'arm64.v8.1', 'arm64.v8.2',
+      \ 'arm64.v8.3', 'arm64.v8.4', 'arm64.v8.5', 'arm64.v8.6', 'arm64.v8.7',
+      \ 'arm64.v8.8', 'arm64.v8.9', 'arm64.v9.0', 'arm64.v9.1', 'arm64.v9.2',
+      \ 'arm64.v9.3', 'arm64.v9.4', 'arm64.v9.5', 'mips.hardfloat',
+      \ 'mips.softfloat', 'mipsle.hardfloat', 'mipsle.softfloat',
+      \ 'mips64.hardfloat', 'mips64.softfloat', 'mips64le.hardfloat',
+      \ 'mips64le.softfloat', 'ppc64.power8', 'ppc64.power9', 'ppc64.power10',
+      \ 'ppc64le.power8', 'ppc64le.power9', 'ppc64le.power10',
+      \ 'riscv64.rva20u64', 'riscv64.rva22u64', 'riscv64.rva23u64',
+      \ 'wasm.satconv', 'wasm.signext',
       \ ]
 
 function! test#go#gotest#build_args(args) abort

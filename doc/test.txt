@@ -788,6 +788,10 @@ The gotest runner let you specify the -args argument as follows:
 >
   let g:test#go#gotest#args = 'a=b'
 <
+When inferring -tags for :TestNearest and :TestFile, the gotest runner leaves
+GOOS, GOARCH and architecture feature tags (such as amd64.v2) for Go to
+evaluate and keeps custom tags such as integration.
+
 If you want to manually configure a test runner's executable, you can do
 >
   let g:test#ruby#rspec#executable = 'foreman run rspec'

@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.11.1](https://github.com/vim-test/vim-test/compare/v3.11.0...v3.11.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* define s:yarn_command in vuetestutils ([#972](https://github.com/vim-test/vim-test/issues/972)) ([594b7c4](https://github.com/vim-test/vim-test/commit/594b7c4293a6967cc47e7e02163a0588929d3cb7))
+* **go:** leave target architecture build tags to Go ([#979](https://github.com/vim-test/vim-test/issues/979)) ([1684bf6](https://github.com/vim-test/vim-test/commit/1684bf601b433df7367f6b865add277bb3fe802d))
+
 ## [3.11.0](https://github.com/vim-test/vim-test/compare/v3.10.0...v3.11.0) (2026-12-22)
 
 

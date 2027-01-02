@@ -292,27 +292,76 @@ function! test#strategy#rex(cmd) abort
   call RexStrategy(a:cmd)
 endfunction
 
-function! test#strategy#wezterm(cmd) abort
-  let l:wezterm = get(g:, "test#wezterm#executable", "wezterm")
+function! s:wezterm_cli(args) abort
+  let l:cmd = [get(g:, 'test#wezterm#executable', 'wezterm'), 'cli'] + a:args
+  if has('nvim')
+    return systemlist(l:cmd)
+  endif
+  return systemlist(join(map(l:cmd, 'shellescape(v:val)')))
+endfunction
 
-  if !exists("g:test#wezterm#pane_id")
-    let l:output = systemlist([l:wezterm, "cli", "get-pane-direction", "next"])
+function! s:wezterm_pane_closed(id) abort
+  let l:output = join(s:wezterm_cli(["list", "--format", "json"]), "\n")
+  if v:shell_error != 0
+    return 0
+  endif
+
+  try
+    let l:panes = json_decode(l:output)
+  catch /^Vim\%((\a\+)\)\=:E/
+    return 0
+  endtry
+
+  " Only split if a valid list confirms the cached pane is gone.
+  if type(l:panes) != v:t_list
+    return 0
+  endif
+  for l:pane in l:panes
+    if type(l:pane) != v:t_dict || type(get(l:pane, 'pane_id', v:null)) != v:t_number
+      return 0
+    endif
+    if l:pane.pane_id == a:id
+      return 0
+    endif
+  endfor
+  return 1
+endfunction
+
+function! test#strategy#wezterm(cmd) abort
+  let l:cached = exists("g:test#wezterm#pane_id")
+  let l:reopen = l:cached && s:wezterm_pane_closed(str2nr(g:test#wezterm#pane_id))
+
+  if l:reopen || !l:cached
+    let l:pane = $WEZTERM_PANE
+    if !l:reopen
+      let l:output = s:wezterm_cli(["get-pane-direction", "next"])
+      if v:shell_error != 0 || empty(l:output) || empty(l:output[0])
+        echoerr 'Could not find a WezTerm pane'
+        return
+      endif
+      let l:pane = l:output[0]
+    endif
 
     " wezterm outputs the current pane ID if only one pane is open
-    if l:output[0] == $WEZTERM_PANE
+    if l:pane ==# $WEZTERM_PANE
       let l:prev = $WEZTERM_PANE
       let l:dir = get(g:, "test#wezterm#split_direction", "right")
       let l:width = get(g:, "test#wezterm#split_percent", 50)
-      let l:output = systemlist([l:wezterm, "cli", "split-pane", "--percent", l:width, "--" . l:dir])
+      let l:output = s:wezterm_cli(["split-pane", "--pane-id", l:prev, "--percent", l:width, "--" . l:dir])
+      if v:shell_error != 0 || empty(l:output) || empty(l:output[0])
+        echoerr 'Could not split a WezTerm pane'
+        return
+      endif
+      let l:pane = l:output[0]
 
       " return to original pane
-      call system([l:wezterm, "cli", "activate-pane", "--pane-id", l:prev])
+      call s:wezterm_cli(["activate-pane", "--pane-id", l:prev])
     endif
 
-    let g:test#wezterm#pane_id = l:output[0]
+    let g:test#wezterm#pane_id = l:pane
   endif
 
-  call system([l:wezterm, "cli", "send-text", "--no-paste", "--pane-id", g:test#wezterm#pane_id, a:cmd . "\r"])
+  call s:wezterm_cli(["send-text", "--no-paste", "--pane-id", g:test#wezterm#pane_id, a:cmd . "\r"])
 endfunction
 
 function! s:execute_with_compiler(cmd, script) abort

@@ -166,9 +166,17 @@ describe "CargoNextest"
   end
 
   it "runs file tests in workspaces"
-    cd ..
-    view crate/src/lib.rs
+    cd ../workspace
+    view member-crate/src/lib.rs
     TestFile
-    Expect g:test#last_command == 'cargo nextest run --package vim-test '''''
+    Expect g:test#last_command == 'cargo nextest run --package member-crate '''''
+
+    view member-crate/src/somemod.rs
+    TestFile
+    Expect g:test#last_command == 'cargo nextest run --package member-crate ''somemod::'''
+
+    view renamed-crate/src/lib.rs
+    TestFile
+    Expect g:test#last_command == 'cargo nextest run --package renamed '''''
     cd -
 end

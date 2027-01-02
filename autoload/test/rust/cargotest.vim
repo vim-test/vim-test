@@ -121,15 +121,7 @@ endfunction
 
 function! s:test_namespace(filename) abort
   let l:path = fnamemodify(a:filename, ':r')
-  " On a normal cargo project, the first item is 'src'
   let l:modules = split(l:path, '/')
-  let l:is_bin = v:false
-
-  " 'src/bin' is a special dir for executables, not a module
-  if get(l:modules, 1, '') ==# 'bin'
-    call remove(l:modules, 1)
-    let l:is_bin = v:true
-  endif
 
   " 'src/main.rs', 'src/lib.rs' and 'src/some/mod.rs' do not end
   " with actual module names
@@ -144,16 +136,25 @@ function! s:test_namespace(filename) abort
       if !empty(glob(cargo_toml))
           let l:package = l:modules[idx]
           let l:modules = l:modules[idx+1:]
-          " use package name, if present
+          " use package name, if present; only a manifest with a
+          " [package] section is a package (a virtual workspace
+          " manifest is not)
           let l:section = ''
+          let l:has_package = v:false
           for line in readfile(l:cargo_toml)
             if line =~# '\[.\+\]' | let l:section = line | endif
-              if l:section ==# '[package]' && line =~# 'name'
-              let l:package = matchstr(line, '"\zs[^"]*\ze"')
+            if l:section ==# '[package]'
+              let l:has_package = v:true
+              if line =~# 'name'
+                let l:package = matchstr(line, '"\zs[^"]*\ze"')
 
-              break
+                break
+              endif
             endif
           endfor
+          if !l:has_package
+            let l:package = v:null
+          endif
 
           break
       endif
@@ -161,19 +162,25 @@ function! s:test_namespace(filename) abort
 
   let l:bin = v:null
 
-  if l:is_bin
-    let l:bin = remove(l:modules, 1)
+  " Interpret what remains relative to the package root found above,
+  " or to cwd when no manifest was found between cwd and the file.
+  " 'src' is not a module
+  if get(l:modules, 0, '') ==# 'src'
+    call remove(l:modules, 0)
+  endif
+
+  " 'bin' is a special dir for executables, not a module
+  if get(l:modules, 0, '') ==# 'bin'
+    call remove(l:modules, 0)
+    let l:bin = remove(l:modules, 0)
   endif
 
   " Build up tests module namespace
-  if l:modules[0] ==# 'tests' && len(l:modules) ==# 2
+  if len(l:modules) ==# 2 && l:modules[0] ==# 'tests'
     return [l:package, l:bin, '']
+  elseif len(l:modules) > 0
+    return [l:package, l:bin, join(l:modules, '::') . '::']
   else
-    let l:modules = l:modules[1:]
-    if len(l:modules) > 0
-      return [l:package, l:bin, join(l:modules, '::') . '::']
-    else
-      return [l:package, l:bin, '']
-    endif
+    return [l:package, l:bin, '']
   endif
 endfunction

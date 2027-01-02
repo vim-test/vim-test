@@ -287,18 +287,81 @@ describe "Cargo"
     unlet g:test#rust#cargotest#test_options
   end
 
-  it "runs file tests in workspaces"
-    let g:test#rust#cargotest#test_options = {'nearest': '-- --nocapture --exact', 'file': ''}
-    cd ..
-    view crate/src/lib.rs
+  it "runs tests in workspaces"
+    cd ../workspace
+    let g:test#rust#cargotest#test_options = {'nearest': ['--', '--exact'], 'file': []}
+
+    view member-crate/src/lib.rs
     TestFile
-    Expect g:test#last_command == 'cargo test --package vim-test '''''
+    Expect g:test#last_command == 'cargo test --package member-crate '''''
+
+    view member-crate/src/somemod.rs
+    TestFile
+    Expect g:test#last_command == 'cargo test --package member-crate ''somemod::'''
+
+    view member-crate/src/too/nested.rs
+    TestFile
+    Expect g:test#last_command == 'cargo test --package member-crate ''too::nested::'''
+
+    view +5 member-crate/src/lib.rs
+    TestNearest
+    Expect g:test#last_command == 'cargo test --package member-crate ''tests::first_test'' -- --exact'
+
+    view +7 member-crate/src/lib.rs
+    TestNearest
+    Expect g:test#last_command == 'cargo test --package member-crate ''tests::second_test'' -- --exact'
+
+    view +13 member-crate/src/lib.rs
+    TestNearest
+    Expect g:test#last_command == 'cargo test --package member-crate ''tests::third_test'' -- --exact'
+
+    view member-crate/src/bin/tool.rs
+    TestFile
+    Expect g:test#last_command == 'cargo test --package member-crate --bin tool '''''
+
+    view +7 member-crate/src/bin/tool.rs
+    TestNearest
+    Expect g:test#last_command == 'cargo test --package member-crate --bin tool ''tests::first_test'' -- --exact'
+
+    view +11 member-crate/src/bin/tool.rs
+    TestNearest
+    Expect g:test#last_command == 'cargo test --package member-crate --bin tool ''tests::second_test'' -- --exact'
+
+    view member-crate/src/bin/nestedbin/main.rs
+    TestFile
+    Expect g:test#last_command == 'cargo test --package member-crate --bin nestedbin '''''
+
+    view +9 member-crate/src/bin/nestedbin/main.rs
+    TestNearest
+    Expect g:test#last_command == 'cargo test --package member-crate --bin nestedbin ''tests::first_test'' -- --exact'
+
+    view member-crate/src/bin/nestedbin/somemod.rs
+    TestFile
+    Expect g:test#last_command == 'cargo test --package member-crate --bin nestedbin ''somemod::'''
+
+    view +4 member-crate/src/bin/nestedbin/somemod.rs
+    TestNearest
+    Expect g:test#last_command == 'cargo test --package member-crate --bin nestedbin ''somemod::tests::first_test'' -- --exact'
+
+    view renamed-crate/src/lib.rs
+    TestFile
+    Expect g:test#last_command == 'cargo test --package renamed '''''
 
     let g:test#rust#cargotest#test_options = {'nearest': '-- --nocapture --exact', 'file': ['-- --nocapture']}
-    view crate/src/lib.rs
+
+    view member-crate/src/lib.rs
     TestFile
-    Expect g:test#last_command == 'cargo test --package vim-test '''' -- --nocapture'
-    unlet g:test#rust#cargotest#test_options
+    Expect g:test#last_command == 'cargo test --package member-crate '''' -- --nocapture'
+
+    view +7 member-crate/src/too/nested.rs
+    TestNearest
+    Expect g:test#last_command == 'cargo test --package member-crate ''too::nested::tests::second_test'' -- --nocapture --exact'
+
+    view renamed-crate/src/lib.rs
+    TestSuite
+    Expect g:test#last_command == 'cargo test'
+    let g:test#rust#cargotest#test_options = {'nearest': ['--', '--exact'], 'file': []}
+
     cd -
   end
 

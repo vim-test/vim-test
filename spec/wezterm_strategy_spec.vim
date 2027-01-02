@@ -1,7 +1,3 @@
-if !has('nvim')
-  finish
-endif
-
 source spec/support/helpers.vim
 
 describe 'WezTerm strategy'
@@ -23,6 +19,15 @@ describe 'WezTerm strategy'
 
   it 'reuses a live cached pane'
     call writefile(['live'], $WEZTERM_MOCK_DIR . '/state')
+    let cmd = "pytest -k 'a & b' \"$HOME\""
+    call test#strategy#wezterm(cmd)
+    Expect readfile($WEZTERM_MOCK_DIR . '/command', 'b') == [cmd . "\r"]
+    Expect g:test#wezterm#pane_id == '2'
+    Expect readfile($WEZTERM_MOCK_DIR . '/calls') == ['send 2']
+  end
+
+  it 'keeps the cached pane when the pane list is malformed'
+    call writefile(['invalid-json'], $WEZTERM_MOCK_DIR . '/state')
     call test#strategy#wezterm('echo test')
     Expect g:test#wezterm#pane_id == '2'
     Expect readfile($WEZTERM_MOCK_DIR . '/calls') == ['send 2']

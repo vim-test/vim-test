@@ -3,6 +3,10 @@ let test#rust#patterns = {
   \ 'namespace': []
 \ }
 
+function! test#rust#list_root_markers() abort
+  return ['Cargo.toml']
+endfunction
+
 function! test#rust#module_path_at_line(filename, line) abort
   let lines = readfile(a:filename)
   let stack = []
